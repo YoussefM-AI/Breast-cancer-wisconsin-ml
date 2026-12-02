@@ -12,6 +12,7 @@ A Machine Learning classification project built with **scikit-learn** to disting
 .
 ├── Copy_of_Breast_Cancer_Machine_Learning.ipynb   # Full ML workflow (EDA, tuning, evaluation, export)
 ├── breast_cancer_model.pkl                        # Saved best model (SVM pipeline + feature names via joblib)
+├── predict.py                                     # Standalone CLI & Python inference script
 └── README.md                                      # Project documentation
 ```
 
@@ -74,6 +75,29 @@ Ranked by test set accuracy and overall classification results (on 114 test samp
 ---
 
 ## Using the Saved Model
+
+### Option 1: Using `predict.py` (Recommended)
+
+Run predictions directly from the command line using `predict.py`:
+
+```bash
+# Test on a built-in dataset sample (index 0–568)
+python predict.py --sample 0
+
+# Predict from a JSON file (dict of 30 feature names or list of 30 numbers)
+python predict.py --json sample.json
+```
+
+Or import `predict_tumor` in your own Python code:
+
+```python
+from predict import predict_tumor
+
+# Accepts a dict of 30 feature names, a pandas Series, or a list of 30 floats
+result = predict_tumor(your_30_features)  # Returns "Malignant" or "Benign"
+```
+
+### Option 2: Loading `breast_cancer_model.pkl` Directly
 
 `breast_cancer_model.pkl` is serialized with **`joblib`** (not `pickle`) and contains a dictionary with `'model'` (the fitted `Pipeline`) and `'feature_names'`.
 
