@@ -97,3 +97,7 @@ feature_names = list(model_data["feature_names"])
 ## Disclaimer
 
 This project is an **educational Machine Learning tool** and is **not intended to replace a medical diagnosis** performed by a qualified healthcare professional.
+
+## 📜 License
+MIT License. Created by [Youssef Majbri](https://github.com/YoussefM-AI).
+
