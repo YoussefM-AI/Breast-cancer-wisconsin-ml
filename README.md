@@ -12,7 +12,6 @@ A Machine Learning classification project built with **scikit-learn** to disting
 .
 ├── Copy_of_Breast_Cancer_Machine_Learning.ipynb   # Full ML workflow (EDA, tuning, evaluation, export)
 ├── breast_cancer_model.pkl                        # Saved best model (SVM pipeline + feature names via joblib)
-├── Breast_Cancer_Wisconsin_Report.pdf             # Detailed project report (French)
 └── README.md                                      # Project documentation
 ```
 
