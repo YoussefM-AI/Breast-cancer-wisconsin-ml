@@ -55,6 +55,25 @@ On the 114-sample test set, the selected **SVM** pipeline correctly classifies *
 
 ---
 
+## Algorithm Ranking
+
+Ranked by test set accuracy and overall classification results (on 114 test samples):
+
+1. **🥇 1st — Support Vector Machine (SVM)**
+   - **Test Accuracy:** `98.25%` (`112 / 114` correct) | **Test F1-macro:** `0.9812`
+   - Best generalization across both classes (`Malignant` F1: `0.98`, `Benign` F1: `0.99`) with only 1 false negative and 1 false positive. Selected and saved as the final model.
+2. **🥈 2nd — Logistic Regression**
+   - **Test Accuracy:** `97.37%` (`111 / 114` correct) | **Test F1-macro:** `0.9716`
+   - Achieved the highest 5-fold CV `f1_macro` (`0.9811`) and strong test performance (`Malignant` F1: `0.96`, `Benign` F1: `0.98`), trailing SVM by 1 test sample.
+3. **🥉 3rd — K-Nearest Neighbors (KNN)**
+   - **Test Accuracy:** `96.49%` (`110 / 114` correct) | **Test F1-macro:** `0.9619`
+   - Solid performance using Manhattan distance (`k=3`), with 3 false negatives on `Malignant` (`Malignant` Recall: `0.93`).
+4. **4th — Decision Tree**
+   - **Test Accuracy:** `91.23%` (`104 / 114` correct) | **Test F1-macro:** `0.9066`
+   - Lowest test performance with noticeable overfitting (`97.58%` train vs. `91.23%` test accuracy) and higher error rate (`Malignant` F1: `0.88`).
+
+---
+
 ## Using the Saved Model
 
 `breast_cancer_model.pkl` is serialized with **`joblib`** (not `pickle`) and contains a dictionary with `'model'` (the fitted `Pipeline`) and `'feature_names'`.
