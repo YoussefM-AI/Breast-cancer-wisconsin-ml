@@ -127,14 +127,6 @@ feature_names = list(model_data["feature_names"])
 - `scikit-learn` (originally serialized with `1.6.1`)
 - `joblib`
 
----
-
-## Authors & Supervision
-
-- **Authors:** Karoui Islem, Maherzi Yosr, Majbri Youssef
-- **Supervisor:** Khenissi Raoudha
-
----
 
 ## Disclaimer
 
